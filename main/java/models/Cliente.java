@@ -12,6 +12,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -31,7 +32,7 @@ public class Cliente implements Serializable {
     private Long id;
     
     private String nombre;
-    
+     
     @Column(name = "ap_pat")
     private String apPat;
     
@@ -52,6 +53,9 @@ public class Cliente implements Serializable {
     @CollectionTable(name = "Cliente_Correos", joinColumns = @JoinColumn(name = "cliente_id"))
     @Column(name = "correos")
     private Set<String> correos;
+    
+    @OneToMany(mappedBy = "cliente")
+    private Set<Pedido> pedidos;
 
     public Cliente() {
     }

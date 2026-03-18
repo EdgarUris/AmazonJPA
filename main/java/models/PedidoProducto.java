@@ -37,6 +37,60 @@ public class PedidoProducto implements Serializable {
     @JoinColumn(name = "producto_id")
     private Producto producto;
 
+    public PedidoProducto() {
+    }
+
+    public PedidoProducto(Long id, BigDecimal precio_venta, BigDecimal importe, int cantidad, Pedido pedido, Producto producto) {
+        this.id = id;
+        this.precio_venta = precio_venta;
+        this.importe = importe;
+        this.cantidad = cantidad;
+        this.pedido = pedido;
+        this.producto = producto;
+    }
+
+    public BigDecimal getPrecio_venta() {
+        return precio_venta;
+    }
+
+    public void setPrecio_venta(BigDecimal precio_venta) {
+        this.precio_venta = precio_venta;
+    }
+
+    public BigDecimal getImporte() {
+        return importe;
+    }
+
+    public void setImporte(BigDecimal importe) {
+        this.importe = importe;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public Pedido getPedido() {
+        return pedido;
+    }
+
+    public void setPedido(Pedido pedido) {
+        this.pedido = pedido;
+    }
+
+    public Producto getProducto() {
+        return producto;
+    }
+
+    public void setProducto(Producto producto) {
+        this.producto = producto;
+    }
+
+    
+    
     public Long getId() {
         return id;
     }
